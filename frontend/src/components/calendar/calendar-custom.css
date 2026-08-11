@@ -1,0 +1,87 @@
+/* Overrides for React Big Calendar to match Place X design system */
+
+.rbc-calendar {
+  font-family: inherit;
+}
+
+.rbc-btn-group {
+  display: none; /* We use custom toolbar */
+}
+
+.rbc-toolbar {
+  display: none; /* We use custom toolbar entirely */
+}
+
+.rbc-header {
+  padding: 12px 8px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: #4b5563; /* gray-600 */
+  border-bottom: 1px solid #e5e7eb; /* gray-200 */
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.rbc-month-view, .rbc-time-view, .rbc-agenda-view {
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  background: white;
+}
+
+.rbc-day-bg {
+  border-left: 1px solid #f3f4f6; /* gray-100 */
+}
+
+.rbc-month-row + .rbc-month-row {
+  border-top: 1px solid #e5e7eb;
+}
+
+.rbc-date-cell {
+  padding: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+}
+
+.rbc-off-range-bg {
+  background-color: #f9fafb; /* gray-50 */
+}
+
+.rbc-off-range .rbc-date-cell {
+  color: #9ca3af; /* gray-400 */
+}
+
+.rbc-today {
+  background-color: #eff6ff; /* blue-50 */
+}
+
+.rbc-event {
+  background-color: transparent; /* Handled by custom component */
+  padding: 0;
+  border: none;
+}
+
+.rbc-event.rbc-selected {
+  background-color: transparent;
+}
+
+.rbc-time-header-content {
+  border-left: 1px solid #e5e7eb;
+}
+
+.rbc-timeslot-group {
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.rbc-time-content {
+  border-top: 1px solid #e5e7eb;
+}
+
+.rbc-time-slot {
+  border-top: 1px solid #f3f4f6;
+}
+
+/* Hide default all day text, it doesn't look great */
+.rbc-allday-cell {
+  display: none;
+}

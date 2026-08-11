@@ -1,0 +1,9 @@
+import { apiClient } from './client';
+import type { User } from '../types';
+
+export const usersApi = {
+  updateProfile: async (data: Partial<User>): Promise<User> => {
+    const response = await apiClient.patch<User>('/users/me', data);
+    return response.data;
+  },
+};
