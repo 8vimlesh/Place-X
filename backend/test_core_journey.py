@@ -16,7 +16,7 @@ try:
         r = requests.post(f"{BASE_URL}/auth/register", json={
             "email": "testuser@example.com",
             "password": "testpassword",
-            "full_name": "Test User"
+            "name": "Test User"
         })
         print(f"Register status: {r.status_code}")
         r = requests.post(f"{BASE_URL}/auth/login", data=login_data)

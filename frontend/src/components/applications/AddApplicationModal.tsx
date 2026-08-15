@@ -41,7 +41,7 @@ export default function AddApplicationModal({ onClose }: AddApplicationModalProp
     setIsAnalyzing(true);
     setError('');
     try {
-      const result = await aiApi.parseJD({ jd_text: jdText });
+      const result = await aiApi.parseJd(jdText);
       setFormData(prev => ({
         ...prev,
         company_name: result.company || prev.company_name,
@@ -72,8 +72,8 @@ export default function AddApplicationModal({ onClose }: AddApplicationModalProp
 
     try {
       // 1. Create or Get Company
-      const companiesRes = await getCompanies({ q: formData.company_name, limit: 10 });
-      const exactCompany = companiesRes.data?.find(c => c.name.toLowerCase() === formData.company_name.toLowerCase());
+      const companiesRes = await companiesApi.list({ q: formData.company_name, limit: 10 });
+      const exactCompany = companiesRes.data?.find((c: any) => c.name.toLowerCase() === formData.company_name.toLowerCase());
       let companyId = '';
       if (exactCompany) {
         companyId = exactCompany._id;

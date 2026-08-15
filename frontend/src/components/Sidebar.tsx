@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { LayoutDashboard, FileText, Building2, Briefcase, Users, CheckSquare, BookOpen, Target, Folder, PieChart, Settings, Calendar as CalendarIcon, Sparkles } from 'lucide-react';
+import { LayoutDashboard, FileText, Building2, Users, Target, PieChart, Settings, Calendar as CalendarIcon, Sparkles } from 'lucide-react';
 
 const navigation = [
   { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
@@ -7,11 +7,8 @@ const navigation = [
   { name: 'Calendar', href: '/calendar', icon: CalendarIcon },
   { name: 'Applications', href: '/applications', icon: FileText },
   { name: 'Companies', href: '/companies', icon: Building2 },
-  { name: 'Jobs', href: '/jobs', icon: Briefcase },
   { name: 'Interviews', href: '/interviews', icon: Users },
-  { name: 'Assessments', href: '/assessments', icon: CheckSquare },
   { name: 'Preparation', href: '/preparation', icon: Target },
-  { name: 'Resumes', href: '/resumes', icon: Folder },
   { name: 'Analytics', href: '/analytics', icon: PieChart },
 ];
 

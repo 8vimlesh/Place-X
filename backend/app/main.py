@@ -4,7 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from app.core.config import settings
 from app.db.database import connect_to_mongo, close_mongo_connection
-from app.api import users, auth, companies, jobs, applications, company_notes, dashboard, assessments, interviews, skills, preparation, documents, resumes, analytics, notifications, calendar, ai
+from app.api import users, auth, companies, jobs, applications, company_notes, dashboard, interviews, preparation, analytics, notifications, calendar, ai
 from app.services.reminder_scheduler import start_scheduler, stop_scheduler
 from fastapi.encoders import ENCODERS_BY_TYPE
 from bson import ObjectId
@@ -78,12 +78,8 @@ app.include_router(companies.router, prefix=f"{settings.API_V1_STR}/companies", 
 app.include_router(jobs.router, prefix=f"{settings.API_V1_STR}/jobs", tags=["Jobs"])
 app.include_router(applications.router, prefix=f"{settings.API_V1_STR}/applications", tags=["Applications"])
 app.include_router(dashboard.router, prefix="/api/v1/dashboard", tags=["dashboard"])
-app.include_router(assessments.router, prefix="/api/v1/assessments", tags=["assessments"])
 app.include_router(interviews.router, prefix="/api/v1/interviews", tags=["interviews"])
-app.include_router(skills.router, prefix="/api/v1/skills", tags=["skills"])
 app.include_router(preparation.router, prefix="/api/v1/preparation", tags=["preparation"])
-app.include_router(documents.router, prefix="/api/v1/documents", tags=["documents"])
-app.include_router(resumes.router, prefix="/api/v1/resumes", tags=["resumes"])
 app.include_router(analytics.router, prefix="/api/v1/analytics", tags=["analytics"])
 app.include_router(company_notes.router, prefix=f"{settings.API_V1_STR}/company-notes", tags=["Company Notes"])
 app.include_router(notifications.router, prefix=f"{settings.API_V1_STR}/notifications", tags=["Notifications"])
