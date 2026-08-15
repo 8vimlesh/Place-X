@@ -125,3 +125,20 @@ class ResumeSuggestionsResponse(BaseModel):
 # --------------------------
 class ResumeSummaryResponse(BaseModel):
     summary: str = Field(description="A powerful 3-4 sentence job-specific summary.")
+
+# --------------------------
+# JD Extraction Schemas
+# --------------------------
+class JDExtractionRequest(BaseModel):
+    jd_text: str = Field(description="The raw job description text pasted by the user.")
+
+class JDExtractionResponse(BaseModel):
+    company: str = Field(description="The name of the company.")
+    role: str = Field(description="The job title or role.")
+    location: str = Field(description="The location of the job, or 'Remote'.")
+    job_type: str = Field(description="The type of job (e.g. 'Full Time', 'Part Time', 'Internship').")
+    skills: List[str] = Field(description="List of required or preferred skills.")
+    qualifications: List[str] = Field(description="Required qualifications (e.g., 'Bachelor\\'s degree in CS').")
+    application_url: str = Field(description="The application URL if provided, otherwise empty.")
+    salary: str = Field(description="The stated CTC or salary range if provided, otherwise empty.")
+    confidence: Literal["high", "medium", "low"] = Field(description="Confidence level of this extraction.")

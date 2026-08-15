@@ -28,7 +28,8 @@ async def global_exception_handler(request: Request, exc: Exception):
     logging.error(f"Unhandled Exception: {exc}", exc_info=True)
     return JSONResponse(
         status_code=500,
-        content={"detail": "Internal server error"}
+        content={"detail": f"Internal server error: {str(exc)}"},
+        headers={"Access-Control-Allow-Origin": "*"}
     )
 
 @app.middleware("http")
@@ -53,7 +54,14 @@ def shutdown_db_client():
     close_mongo_connection()
 
 # Configure CORS
-origins = [url.strip() for url in settings.FRONTEND_URLS.split(",")]
+origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+]
+if settings.FRONTEND_URLS:
+    origins.extend([url.strip() for url in settings.FRONTEND_URLS.split(",") if url.strip()])
 
 app.add_middleware(
     CORSMiddleware,

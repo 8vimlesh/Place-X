@@ -152,5 +152,22 @@ export const aiAPI = {
   getAIHistory: async (): Promise<{ history: any[] }> => {
     const { data } = await api.get('/ai/history');
     return data;
+  },
+
+  parseJd: async (jdText: string): Promise<JDExtractionResponse> => {
+    const { data } = await api.post('/ai/parse-jd', { jd_text: jdText });
+    return data;
   }
 };
+
+export interface JDExtractionResponse {
+  company: string;
+  role: string;
+  location: string;
+  job_type: string;
+  skills: string[];
+  qualifications: string[];
+  application_url: string;
+  salary: string;
+  confidence: "high" | "medium" | "low";
+}

@@ -133,3 +133,8 @@ export const getSavedJobs = async (): Promise<Job[]> => {
   const response = await api.get(`/api/v1/users/me/saved-jobs`);
   return response.data;
 };
+
+export const createJob = async (data: Partial<Job>): Promise<Job> => {
+  const response = await api.post(`/api/v1/jobs`, data);
+  return response.data;
+};

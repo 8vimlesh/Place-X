@@ -62,6 +62,28 @@ class PrepPlanRequest(BaseModel):
     time_available: str
 
 # --- Endpoints ---
+from app.services.ai.schemas import JDExtractionResponse, JDExtractionRequest
+
+@router.post("/parse-jd", response_model=JDExtractionResponse)
+@limiter.limit("20/minute")
+def parse_jd(
+    request: Request,
+    req: JDExtractionRequest,
+    db: Database = Depends(get_db),
+    current_user: UserInDB = Depends(get_current_user)
+):
+    try:
+        user_id_str = str(current_user["_id"])
+        check_rate_limit(db, user_id_str, "JD_PARSE", 20)
+        
+        response = ai_service.parse_jd_text(req.jd_text)
+        log_ai_history(db, user_id_str, "JD_PARSE", "N/A", ai_service.provider.model)
+        return response
+    except HTTPException: raise
+    except Exception as e:
+        print(f"AI Error: {traceback.format_exc()}")
+        raise HTTPException(status_code=500, detail="AI parsing is temporarily unavailable. Please try again.")
+
 @router.post("/analyze-job/{job_id}", response_model=JobAnalysisResponse)
 @limiter.limit("20/minute")
 def analyze_job(

@@ -32,7 +32,7 @@ export default function ApplyJobModal({ data, onClose }: ApplyJobModalProps) {
     
     try {
       await createApplication.mutateAsync({
-        job_id: job.id,
+        job_id: job.id || (job as any)._id,
         company_id: company._id as string,
         resume_id: selectedResumeId,
         source: formData.get('source') as string,

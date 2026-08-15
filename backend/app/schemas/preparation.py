@@ -17,8 +17,18 @@ class PreparationTaskBase(BaseModel):
     deadline: Optional[datetime] = None
     completed_at: Optional[datetime] = None
 
-class PreparationTaskCreate(PreparationTaskBase):
-    pass
+class PreparationTaskCreate(BaseModel):
+    application_id: Optional[PyObjectId] = None
+    job_id: Optional[PyObjectId] = None
+    company_id: Optional[PyObjectId] = None
+    skill_id: Optional[PyObjectId] = None
+    title: str
+    description: Optional[str] = ""
+    category: str = "Other"
+    priority: str = "Medium"
+    status: str = "Todo"
+    deadline: Optional[datetime] = None
+    completed_at: Optional[datetime] = None
 
 class PreparationTaskResponse(PreparationTaskBase):
     id: PyObjectId = Field(alias="_id")

@@ -6,3 +6,4 @@ export * from './applications';
 export * from './dashboard';
 export * from './company_notes';
 export * from './calendar';
+export { aiAPI as aiApi } from './ai';

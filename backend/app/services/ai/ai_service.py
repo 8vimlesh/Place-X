@@ -74,5 +74,10 @@ class AIService:
         from app.services.ai.schemas import ResumeSummaryResponse
         return self.provider.generate_structured_response(prompt, ResumeSummaryResponse)
 
+    def parse_jd_text(self, jd_text: str):
+        prompt = PromptManager.build_jd_extraction_prompt(jd_text)
+        from app.services.ai.schemas import JDExtractionResponse
+        return self.provider.generate_structured_response(prompt, JDExtractionResponse)
+
 # Singleton instance for dependency injection
 ai_service = AIService()
