@@ -8,7 +8,7 @@ export interface JobSkill {
 }
 
 export interface Job {
-  id: string;
+  _id: string;
   company_id: string;
   title: string;
   job_code?: string;

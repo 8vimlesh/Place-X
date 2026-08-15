@@ -41,7 +41,7 @@ export default function AddApplicationModal({ onClose }: AddApplicationModalProp
     setIsAnalyzing(true);
     setError('');
     try {
-      const result = await aiApi.parseJd(jdText);
+      const result = await aiApi.parseJD({ jd_text: jdText });
       setFormData(prev => ({
         ...prev,
         company_name: result.company || prev.company_name,
@@ -72,12 +72,11 @@ export default function AddApplicationModal({ onClose }: AddApplicationModalProp
 
     try {
       // 1. Create or Get Company
-      // For simplicity, we directly create it (backend might handle dupes or we just create it)
-      // Since the backend doesn't have a "get by name" endpoint easily exposed, we'll try to list and find
-      const companiesRes = await companiesApi.list({ search: formData.company_name, limit: 1 });
+      const companiesRes = await getCompanies({ q: formData.company_name, limit: 10 });
+      const exactCompany = companiesRes.data?.find(c => c.name.toLowerCase() === formData.company_name.toLowerCase());
       let companyId = '';
-      if (companiesRes.data && companiesRes.data.length > 0 && companiesRes.data[0].name.toLowerCase() === formData.company_name.toLowerCase()) {
-        companyId = companiesRes.data[0]._id;
+      if (exactCompany) {
+        companyId = exactCompany._id;
       } else {
         const newCompany = await companiesApi.create({
           name: formData.company_name,
@@ -88,10 +87,11 @@ export default function AddApplicationModal({ onClose }: AddApplicationModalProp
       }
 
       // 2. Create or Get Job
-      const jobsRes = await getJobs({ company_id: companyId, q: formData.job_title, limit: 1 });
+      const jobsRes = await getJobs({ company_id: companyId, q: formData.job_title, limit: 10 });
+      const exactJob = jobsRes.data?.find(j => j.title.toLowerCase() === formData.job_title.toLowerCase());
       let jobId = '';
-      if (jobsRes.data && jobsRes.data.length > 0 && jobsRes.data[0].title.toLowerCase() === formData.job_title.toLowerCase()) {
-        jobId = jobsRes.data[0].id;
+      if (exactJob) {
+        jobId = exactJob._id;
       } else {
         const newJob = await createJob({
           company_id: companyId,
@@ -102,7 +102,7 @@ export default function AddApplicationModal({ onClose }: AddApplicationModalProp
           application_url: formData.url,
           description: formData.notes,
         });
-        jobId = newJob.id;
+        jobId = (newJob as any)._id || (newJob as any).id;
       }
 
       // 3. Create Application
